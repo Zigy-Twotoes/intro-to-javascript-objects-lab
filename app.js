@@ -339,8 +339,7 @@ Also, ensure that the Pokemon isn't added to the `game.party` or the `game.colle
 
 Solve Exercise 19 here:
 */
-game.catchPokemon = 
-function (pokemonObj){
+game.catchPokemon = function (pokemonObj){
     for (let i = 0; i < game.items.length; i++) {
         if (game.items[i].name === 'pokeball' && game.items[i].quantity > 0) {
             game.items[i].quantity = game.items[i].quantity - 1
@@ -377,24 +376,81 @@ Solve Exercise 20 here:
 
 game.catchPokemon = function (pokemonQuery){
     for (i = 0; i < pokemon.length; i++) {
-        if(toLowerCase(pokemon[i].name) === toLowerCase(pokemonQuery)) {
-            function (pokemonObj) {
-                for (let i = 0; i < game.items.length; i++) {
-                    if (game.items[i].name === 'pokeball' && game.items[i].quantity > 0) {
-                        game.items[i].quantity = game.items[i].quantity - 1
+        if (pokemon[i].name.toLowerCase() === pokemonQuery.toLowerCase()) {
+            for (let a = 0; a < game.items.length; a++) {
+                    if (game.items[a].name === 'pokeball' && game.items[a].quantity > 0) {
+                        game.items[a].quantity = game.items[a].quantity - 1
                         if (game.party.length < 6) {
-                            game.party.push(pokemonObj);
+                            game.party.push(pokemon[i]);
                         } 
                         else {
-                            game.collection.push(pokemonObj)
+                            game.collection.push(pokemon[i])
                         }
 
                     } else {
                         console.log('Need More Pokeballs')
                     }
                 }
-    }
-}}}
+    
+        } else {
+            console.log('Pokemon does not exist')
+        }
+}}
 
-game.catchPokemon(Blastoise);
+game.catchPokemon('BlastOise');
 console.log(game)
+
+
+
+/*
+Exercise 21
+Dynamically construct an object with the existing `pokemon` data sorted by the different pokemon types. The object will have this structure:
+
+{
+  grass: [
+    { number: 1, name: 'Bulbasaur', type: 'grass', hp: 45, starter: true },
+    { number: 2, name: 'Ivysaur', type: 'grass', hp: 60, starter: false },
+    { number: 3, name: 'Venusaur', type: 'grass', hp: 80, starter: false },
+    * more grass type Pokemon objects...
+  ],
+  fire: [
+    { number: 4, name: 'Charmander', type: 'fire', hp: 39, starter: true },
+    * more fire type Pokemon objects...
+  ],
+  water: [
+    * water type Pokemon objects...
+  ],
+  * etc... until there is an array for every Pokemon type!
+}
+
+Log the object when it's constructed.
+
+Solve Exercise 21 here:
+*/
+const pokemonTypeList = {}
+
+function pokemonTypeSearch () {
+    for (let i = 0; i < pokemon.length; i++) {  
+        let pokemonVar = pokemon[i].type      
+        if (keysSearch(pokemon[i].type)) {
+            pokemonTypeList[pokemonVar].push(pokemon[i])
+        } else {
+            pokemonTypeList[pokemonVar] = [pokemon[i]]
+        }
+    }
+}
+
+function keysSearch (pokemonType) { 
+    let pokeBool = 0
+    const keys = Object.keys(pokemonTypeList)
+    for (let i = 0; i < keys.length; i++) {
+        if(pokemonType === keys[i]) {
+            pokeBool++
+        } 
+    }
+    if (pokeBool > 0) {
+        return true
+    }
+}
+pokemonTypeSearch()
+console.log(pokemonTypeList)
